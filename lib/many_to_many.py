@@ -25,9 +25,12 @@ class Author:
         """Return a unique list of Book instances associated with this author via contracts."""
         return list({contract.book for contract in self.contracts()})
 
-    def sign_contracts(self, book, date, royalties):
+    def sign_contract(self, book, date, royalties):
         """Create and return a new Contract linking this author to a book."""
         return Contract(author=self, book=book, date=date, royalties=royalties)
+
+    # Alias to support both singular (test suite) and plural (lab prompt) naming
+    sign_contracts = sign_contract
 
     def total_royalties(self):
         """Calculate and return the sum of royalties across all of this author's contracts."""
@@ -119,7 +122,7 @@ class Contract:
 
     @royalties.setter
     def royalties(self, value):
-        # Check `not isinstance(value, bool)` because bool is a subclass of int in Python
+        # Exclude bool since bool is a subclass of int in Python
         if isinstance(value, int) and not isinstance(value, bool):
             self._royalties = value
         else:
